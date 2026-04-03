@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayarlar — v14 Tickets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="panel-body">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <div>
+                    <h1 class="page-title">Ayarlar</h1>
+                    <p class="page-subtitle">Bot ve sunucu ayarlarını düzenle</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="save-btn" id="saveBtn">
+                    <i class="fas fa-save"></i> Kaydet
+                </button>
+            </div>
+        </header>
+
+        <div class="settings-grid">
+            <div class="settings-section">
+                <div class="section-label">
+                    <i class="fas fa-hashtag"></i>
+                    Kanal Ayarları
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-name">Log Kanalı</span>
+                        <span class="setting-desc">Ticket işlemleri bu kanala bildirilir</span>
+                    </div>
+                    <input type="text" class="setting-input" id="logChannel" placeholder="Kanal ID girin">
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-name">Transkript Kanalı</span>
+                        <span class="setting-desc">Kapanan ticketlerin transkriptleri gönderilir</span>
+                    </div>
+                    <input type="text" class="setting-input" id="transcriptChannel" placeholder="Kanal ID girin">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-label">
+                    <i class="fas fa-shield-alt"></i>
+                    Rol Ayarları
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-name">Destek Rolleri</span>
+                        <span class="setting-desc">Ticketlere erişebilecek roller (virgülle ayır)</span>
+                    </div>
+                    <input type="text" class="setting-input" id="supportRoles" placeholder="Rol ID, Rol ID...">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-label">
+                    <i class="fas fa-tickets-perforated"></i>
+                    Ticket Ayarları
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-name">Karşılama Mesajı</span>
+                        <span class="setting-desc">Ticket açıldığında gösterilecek özel mesaj</span>
+                    </div>
+                    <textarea class="setting-textarea" id="welcomeMsg" placeholder="Merhaba! Destek ekibimiz en kısa sürede ilgilenecek..."></textarea>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-label">
+                    <i class="fas fa-info-circle"></i>
+                    Sunucu Bilgileri
+                </div>
+                <div class="setting-item no-input">
+                    <div class="setting-info">
+                        <span class="setting-name">Guild ID</span>
+                        <span class="setting-desc" id="infoGuildId">Yükleniyor...</span>
+                    </div>
+                </div>
+                <div class="setting-item no-input">
+                    <div class="setting-info">
+                        <span class="setting-name">Toplam Ticket</span>
+                        <span class="setting-desc" id="infoToplam">Yükleniyor...</span>
+                    </div>
+                </div>
+                <div class="setting-item no-input">
+                    <div class="setting-info">
+                        <span class="setting-name">Ticket Kategorisi</span>
+                        <span class="setting-desc" id="infoKategori">Yükleniyor...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section danger-zone">
+                <div class="section-label" style="color:var(--red)">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Tehlikeli Bölge
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-name">Tüm Ticketleri Temizle</span>
+                        <span class="setting-desc">Veritabanındaki tüm ticket kayıtları silinir. Geri alınamaz!</span>
+                    </div>
+                    <button class="btn-danger-sm" id="clearTickets">
+                        <i class="fas fa-trash"></i> Temizle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/panel.js"></script>
+    <script src="/js/settings.js"></script>
+</body>
+</html>

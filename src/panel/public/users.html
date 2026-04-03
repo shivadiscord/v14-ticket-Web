@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcılar — v14 Tickets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="panel-body">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <div>
+                    <h1 class="page-title">Kullanıcılar</h1>
+                    <p class="page-subtitle">Ticket sistemi kullanıcılarını yönet</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Kullanıcı ID ara..." id="searchInput">
+                </div>
+            </div>
+        </header>
+
+        <div class="user-stats-strip">
+            <div class="strip-item">
+                <i class="fas fa-users"></i>
+                <span>Toplam: <strong id="stripToplam">—</strong></span>
+            </div>
+            <div class="strip-item banned">
+                <i class="fas fa-ban"></i>
+                <span>Banlı: <strong id="stripBanli">—</strong></span>
+            </div>
+        </div>
+
+        <div class="tickets-table-card" style="margin-top:0">
+            <div class="table-top">
+                <span class="table-count" id="tableCount">Yükleniyor...</span>
+                <div class="filter-group">
+                    <select class="filter-select" id="banFilter">
+                        <option value="">Tümü</option>
+                        <option value="false">Aktif</option>
+                        <option value="true">Banlı</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="tickets-table">
+                    <thead>
+                        <tr>
+                            <th>Kullanıcı ID</th>
+                            <th>Sunucu</th>
+                            <th>Toplam Ticket</th>
+                            <th>Son Ticket</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersBody">
+                        <tr><td colspan="6" class="empty-state"><i class="fas fa-spinner fa-spin"></i><span>Yükleniyor...</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="banModal">
+        <div class="modal" style="max-width:420px">
+            <div class="modal-header">
+                <h3>Kullanıcıyı Banla</h3>
+                <button class="modal-close" id="banModalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--text2);font-size:0.9rem;margin-bottom:1rem">Kullanıcı ticket açamayacak. Sebebi girin:</p>
+                <input type="text" id="banReason" placeholder="Ban sebebi..." style="width:100%;padding:0.6rem 0.9rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:0.9rem;outline:none" maxlength="150">
+                <input type="hidden" id="banUserId">
+                <button class="btn-danger" id="banConfirm" style="margin-top:1rem;width:100%;padding:0.7rem;background:var(--red);border:none;border-radius:8px;color:white;font-family:inherit;font-size:0.9rem;font-weight:600;cursor:pointer">
+                    <i class="fas fa-ban"></i> Banla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/panel.js"></script>
+    <script src="/js/users.js"></script>
+</body>
+</html>

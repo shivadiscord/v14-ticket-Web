@@ -1,0 +1,35 @@
+{
+  "name": "v14-tickets",
+  "version": "1.0.0",
+  "description": "Discord Ticket Bot + Web Panel",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "deploy": "node deploy.js",
+    "panel": "node src/panel/server.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "@discordjs/rest": "^2.3.0",
+    "discord-api-types": "^0.37.83",
+    "express": "^4.18.3",
+    "express-session": "^1.18.0",
+    "passport": "^0.7.0",
+    "passport-discord": "^0.1.4",
+    "mongoose": "^8.2.1",
+    "chalk": "^4.1.2",
+    "moment": "^2.30.1",
+    "axios": "^1.6.8",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Shiva",
+  "license": "MIT"
+}

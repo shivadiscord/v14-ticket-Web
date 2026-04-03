@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — v14 Tickets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body class="panel-body">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Ticket sisteminize genel bakış</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-badge online">
+                    <span class="online-dot"></span>
+                    Bot Aktif
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card purple">
+                <div class="stat-card-icon">
+                    <i class="fas fa-ticket"></i>
+                </div>
+                <div class="stat-card-info">
+                    <span class="stat-card-label">Toplam Ticket</span>
+                    <span class="stat-card-value" id="statToplam">—</span>
+                </div>
+                <div class="stat-card-trend up">
+                    <i class="fas fa-arrow-up"></i> Bu ay
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-card-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <div class="stat-card-info">
+                    <span class="stat-card-label">Açık Ticket</span>
+                    <span class="stat-card-value" id="statAcik">—</span>
+                </div>
+                <div class="stat-card-trend">
+                    <i class="fas fa-circle" style="color:#57F287;font-size:8px"></i> Aktif
+                </div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-card-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="stat-card-info">
+                    <span class="stat-card-label">Kapalı Ticket</span>
+                    <span class="stat-card-value" id="statKapali">—</span>
+                </div>
+                <div class="stat-card-trend">
+                    Kapatılmış
+                </div>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-card-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="stat-card-info">
+                    <span class="stat-card-label">Bugün</span>
+                    <span class="stat-card-value" id="statBugun">—</span>
+                </div>
+                <div class="stat-card-trend up">
+                    <i class="fas fa-arrow-up"></i> Bugün açılan
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="chart-card">
+                <div class="card-header">
+                    <h2 class="card-title">Son 7 Gün</h2>
+                    <span class="card-badge">Haftalık</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="recent-card">
+                <div class="card-header">
+                    <h2 class="card-title">Son Ticketler</h2>
+                    <a href="/tickets" class="card-link">Tümünü Gör <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="ticket-list" id="recentTickets">
+                    <div class="loading-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Yükleniyor...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/panel.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

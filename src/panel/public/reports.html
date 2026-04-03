@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raporlar — v14 Tickets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="panel-body">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <div>
+                    <h1 class="page-title">Raporlar</h1>
+                    <p class="page-subtitle">Ticket istatistikleri ve grafikler</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="filter-group">
+                    <select class="filter-select" id="grafikTip">
+                        <option value="haftalik">Son 7 Gün</option>
+                        <option value="aylik">Son 30 Gün</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card purple">
+                <div class="stat-card-icon"><i class="fas fa-ticket"></i></div>
+                <div class="stat-card-info">
+                    <span class="stat-card-label">Toplam Ticket</span>
+                    <span class="stat-card-value" id="statToplam">—</span>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-card-icon"><i class="fas fa-folder-open"></i></div>
+                <div class="stat-card-info">
+                    <span class="stat-card-label">Açık</span>
+                    <span class="stat-card-value" id="statAcik">—</span>
+                </div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-card-icon"><i class="fas fa-lock"></i></div>
+                <div class="stat-card-info">
+                    <span class="stat-card-label">Kapalı</span>
+                    <span class="stat-card-value" id="statKapali">—</span>
+                </div>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-card-icon"><i class="fas fa-calendar-day"></i></div>
+                <div class="stat-card-info">
+                    <span class="stat-card-label">Bugün</span>
+                    <span class="stat-card-value" id="statBugun">—</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid" style="grid-template-columns: 2fr 1fr;">
+            <div class="chart-card">
+                <div class="card-header">
+                    <h2 class="card-title">Ticket Trendi</h2>
+                    <span class="card-badge" id="grafikEtiket">Haftalık</span>
+                </div>
+                <div class="chart-wrapper" style="height:280px">
+                    <canvas id="anaGrafik"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="card-header">
+                    <h2 class="card-title">Kategori Dağılımı</h2>
+                </div>
+                <div class="chart-wrapper" style="height:280px;display:flex;align-items:center;justify-content:center">
+                    <canvas id="kategoriGrafik"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid" style="grid-template-columns: 1fr 1fr; margin-top: 0;">
+            <div class="chart-card">
+                <div class="card-header">
+                    <h2 class="card-title">En Çok Ticket Açanlar</h2>
+                </div>
+                <div id="topUsers" style="padding: 0.5rem 0">
+                    <div class="loading-state"><i class="fas fa-spinner fa-spin"></i><span>Yükleniyor...</span></div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="card-header">
+                    <h2 class="card-title">Durum Dağılımı</h2>
+                </div>
+                <div class="chart-wrapper" style="height:220px;display:flex;align-items:center;justify-content:center">
+                    <canvas id="durumGrafik"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/panel.js"></script>
+    <script src="/js/reports.js"></script>
+</body>
+</html>

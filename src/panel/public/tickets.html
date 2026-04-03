@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticketler — v14 Tickets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="panel-body">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title">Ticketler</h1>
+                    <p class="page-subtitle">Tüm destek taleplerini yönet</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="filter-group">
+                    <select class="filter-select" id="statusFilter">
+                        <option value="">Tüm Durumlar</option>
+                        <option value="open">Açık</option>
+                        <option value="closed">Kapalı</option>
+                    </select>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="">Tüm Kategoriler</option>
+                        <option value="Kod">Kod</option>
+                        <option value="Yardım">Yardım</option>
+                        <option value="Kod Hatası">Kod Hatası</option>
+                        <option value="Diğer">Diğer</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="tickets-table-card">
+            <div class="table-top">
+                <span class="table-count" id="tableCount">Yükleniyor...</span>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Ticket ara..." id="searchInput">
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="tickets-table" id="ticketsTable">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Kullanıcı</th>
+                            <th>Kategori</th>
+                            <th>Durum</th>
+                            <th>Tarih</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketsBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>Yükleniyor...</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="ticketModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Ticket Detayı</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/panel.js"></script>
+    <script src="/js/tickets.js"></script>
+</body>
+</html>
