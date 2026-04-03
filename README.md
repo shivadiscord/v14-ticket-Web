@@ -1,95 +1,58 @@
-<div align="center">
-    <h1>🎫 v14 Tickets & Gelişmiş Web Paneli</h1>
-    <p><i>Modern, şık ve inanılmaz yetenekli bir Discord Destek Botu!</i></p>
-    
-    [![Discord.js Version](https://img.shields.io/badge/Discord.js-v14-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.js.org)
-    [![Express.js](https://img.shields.io/badge/Express.js-Backend-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com)
-    [![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://mongodb.com)
+# v14 Tickets & Gelişmiş Web Paneli
 
-    <br>
-</div>
+Eğer piyasada satılan içi boş, sürekli çöken ve amatör ticket botlarından sıkıldıysan çözümü buldun demektir. Baştan söyleyeyim; bu projeyi rastgele bir hevesle yazmadım. İçerisindeki mimari şu an piyasadaki çoğu ücretli "profesyonel" botu cebinden çıkarır. Kusursuz bir entegrasyon, sıfır hata ve anında tepki veren, kendi yazdığım web paneliyle sunucundaki sıradan destek sürecini baştan yarattım. 
 
-Selamlar! 👋 Geleneksel, sıradan ve göze batmayan destek botlarından sıkıldıysanız, doğru yerdesiniz. Bu proje, Discord sunucunuzun destek yükünü tamamen üstlenirken aynı zamanda size bütün her şeyi arkaplanda yönetebileceğiniz son derece şık, animasyonlu ve "vay canına" dedirtecek bir web paneli sunuyor.
+Kodun kalitesini görünce zaten anlayacaksın. Tek yapman gereken ayarlarını doldurup sistemi çalıştırmak ve arkanı yaslanmak. Eğer kurulumdan sonra bir şeyler patlıyorsa kodlarda problem arama, büyük ihtimalle konfigürasyonu batırmışsındır. 
 
-İster bir geliştirici olun, ister sunucu sahibi; hem kullanıcılarınızın pratik şekilde ticket açmasına bayılacaksınız hem de istatistiklerinizi panel üzerinden izlemekten keyif alacaksınız! 😎
+## Teknik Üstünlükler
+Bu kadar stabil çalışmasının bir sebebi var:
+- API Yaklaşımı: Geri kalmış altyapılar değil, bizzat güncel Discord.js v14 kullanıldı.
+- Kusursuz Backend: Arayüz ve yönetim paneli doğrudan modern bir Express sistemi ile destekleniyor. Zerre gecikme yok.
+- Gerçek Veritabanı: Veri kaybına veya çökme sorunlarına tahammülüm olmadığı için MongoDB bağladım. Sunucu kapansa da bilgilerin asla kaybolmaz.
 
----
+## Neler Sunuyor?
+- Gelişmiş Menü Sistemi: Eski, çirkin butonları çöpe atabilirsin. Tamamen akıllı, seçeneklere dayalı Dropdown (Açılır Menü) altyapısı mevcuttur.
+- Oto Transkript: Giden gitmiştir demiyoruz. Kapatılan tüm ticket mesajları anında HTML formatında arşivlenir.
+- Akıllı Web Paneli: Sunucuna girip komut yazmakla uğraşmana gerek kalmadı. Modern Dashboard sistemiyle paneline gir, istatistiklerini kontrol et, her şeyi tek ekranda izle. Piyasada daha şık bir arayüz bulabileceğini zannetmiyorum.
 
-## 🔥 Neler Yapabiliyor?
-
-- **✨ Açılır Menülü Ticket Sistemi:** Kullanıcılar eskimiş butonlar yerine şık bir menüden "Kod", "Yardım", "Kod Hatası" gibi spesifik konular seçerek destek talebi başlatır.
-- **📊 Gelişmiş Web Paneli:** Sadece bot değil, botu bir web sitesinden saniyeler içinde yönetin. Discord aracılığıyla (OAuth2) güvenli giriş.
-- **📄 Otomatik Transkript:** Kapanan ticketların anında HTML dökümünü çıkarır, geçmiş kaydı tutar.
-- **🔐 Yüksek Güvenlik:** Kötü niyetli kullanıcıları doğrudan web paneli üzerinden banlayıp ticket sisteminden men edebilirsiniz.
-- **✅ Otomatik Kanal İsimlendirme:** Ticketlar ID'ler ile değil, direkt olarak `ticket-kullaniciadi` formatında ve düzenli açılır.
-- **🟢 Dinamik Veriler:** Anlık açık ticketlar, bu haftaki ticket yoğunluğu, günlük raporlamalar ve hepsi canlı çalışan istatistik tabloları.
-
----
-
-## 📸 Ekran Görüntüleri
-
-Tüm bu güzellikleri görmeden olmaz! Aşağıdaki kısımlara tıklayarak sistemin neye benzediğini görebilirsiniz:
+## Sistemden Görüntüler
+Sistemin arayüz gücünü kanıtlamak için görseller aşağıya bırakıyorum. Arayüz tasarımına bakıp ağlayabilirsin. Detaylar için üstüne tıkla.
 
 <details>
-<summary><b>✨ Tıkla ve Gör: Gelişmiş Web Paneli (Dashboard)</b></summary>
+<summary>Dashboard & Gelişmiş Web Paneli (Açmak için tıkla)</summary>
 <br>
 
-*(Buraya projenizin Dashboard resminin bağlantısını yapıştırın)*
-```html
-<img src="https://via.placeholder.com/1000x500.png?text=Dashboard+Goruntusu" alt="Dashboard" style="border-radius:15px;"/>
-```
+<!-- Panel fotoğrafının linkini buradaki src kısmına koy -->
+<img src="https://cdn.discordapp.com/attachments/1215701242081181736/1489700528005976114/image.png?ex=69d15f3b&is=69d00dbb&hm=2f0b5bfb111658cb342099caf6869f07ccb58021f86171fb69f4fe8568513fa5&" alt="Panel" style="border-radius:10px; border: 1px solid #333;" />
 </details>
 
 <details>
-<summary><b>🎫 Tıkla ve Gör: Yeni Tasarım Ticket Menüsü (Discord İçinden)</b></summary>
+<summary>Discord Destek Arayüzü (Açmak için tıkla)</summary>
 <br>
 
-*(Buraya Discord içindeki menülü mesajın resminin bağlantısını yapıştırın)*
-```html
-<img src="https://via.placeholder.com/800x400.png?text=Ticket+Açma+Ekrani" alt="Ticket Mesajı" style="border-radius:15px;"/>
-```
+<!-- Discord fotoğrafının linkini buradaki src kısmına koy -->
+<img src="https://cdn.discordapp.com/attachments/1215701242081181736/1489700676509372567/image.png?ex=69d15f5e&is=69d00dde&hm=07871b91d31af1b7b73719a7af265c33232eb6723858eaf9d92007ec989e207c&" alt="Sistem" style="border-radius:10px; border: 1px solid #333;" />
 </details>
 
 <details>
-<summary><b>⚙️ Tıkla ve Gör: Bot Ayarları & Kullanıcı Yoğunluğu</b></summary>
+<summary>Ayarlar Paneli Görüntüsü (Açmak için tıkla)</summary>
 <br>
 
-*(Buraya Settings ve Users sekmelerinin resim bağlantılarını yapıştırın)*
-```html
-<img src="https://via.placeholder.com/1000x500.png?text=Ayarlar+Ekrani" alt="Ayarlar" style="border-radius:15px;"/>
-```
+<!-- Ayarlar fotoğrafının linkini buradaki src kısmına koy -->
+<img src="https://cdn.discordapp.com/attachments/1215701242081181736/1489700723229720687/image.png?ex=69d15f69&is=69d00de9&hm=541200d4f7163bfecd6aa6f50668bfab3dfc6daa6591c3277af6edcc2d35dd01&" alt="Ayarlar" style="border-radius:10px; border: 1px solid #333;" />
 </details>
 
+## Kurulum
+Bu sistemi çalıştırmak zor değil; en azından biraz işin mantığını kavradıysan.
 
----
-
-## 🛠️ Nasıl Kurulur?
-
-Çok anlattık, şimdi işin mutfağına girelim. Sistemi kendi makinenizde ayağa kaldırmak çok kolay:
-
-1. **Projeyi İndirin & Kütüphaneleri Yükleyin:**
+1. Gerekli altyapıyı yükle:
    ```bash
    npm install
    ```
-
-2. **Doldurulması Gerekenler (`src/config.js`):**  
-   Bilgilerinizi gizli tuttuğunuzdan emin olun.
-   - `token`: Discord Bot Token'iniz
-   - `clientId` & `clientSecret`: OAuth2 için gerekli uygulama API şifreleriniz
-   - `mongoUri`: Veritabanı (MongoDB) url'niz. (Tüm o istatistikler ve kayıtlar burada tutulacak)
-   - `panel.callback`: Discord Developer portalde yönlendireceğiniz link (örn: `http://localhost:3000/auth/callback` ya da `http://VDS-IP:3000/auth/callback`)
-   
-3. **Botu Çalıştırma:**
+2. Gidip `src/config.js` dosyasını olması gerektiği gibi doldur. Secret, Token, MongoUri gibi ana taşları hatalı yazma. Discord Developer Portal yönlendirme URL'sini (Callback) sunucuna veya localhost'a göre birebir girdiğinden emin ol.
+3. Sistemi ayağa kaldır:
    ```bash
    npm start
-   # Yada geliştirici modunda anlık denemeler yapıyorsanız: npm run dev
    ```
 
-4. **Slash Komutlarını (/kurulum) Discord'da Görmek:**
-   Açıldığında bot slash komutlarını otomatik olarak tanımlar. Herhangi bir kanalınıza geçip `/kurulum` yazarak ticket menüsünü kondurabilirsiniz!
-
----
-
-<div align="center">
-    <b>Sevgiyle ve çokça kodla yapıldı 💖</b>
-</div>
+Tüm ayarları doğru yaptıysan kod zaten tıkır tıkır çalışacaktır.
